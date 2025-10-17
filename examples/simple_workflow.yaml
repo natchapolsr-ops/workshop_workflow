@@ -1,0 +1,26 @@
+name: "Simple Data Processing Workflow"
+description: "Basic workflow demonstrating data transformation"
+
+inputs:
+  input_text: "hello world"
+
+steps:
+  - name: "Convert to uppercase"
+    type: data_transform
+    operation: "uppercase"
+    input: "$input_text"
+    output: uppercase_text
+  
+  - name: "Log result"
+    type: log
+    message: "Transformed text: $uppercase_text"
+  
+  - name: "Count characters"
+    type: data_transform
+    operation: "count"
+    input: "$input_text"
+    output: char_count
+  
+  - name: "Log count"
+    type: log
+    message: "Character count: $char_count"

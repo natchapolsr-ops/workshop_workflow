@@ -1,0 +1,69 @@
+name: "E-commerce Order Processing Workflow"
+description: "Automated order processing with AI validation and routing"
+
+inputs:
+  order_id: "ORD-2024-001"
+  customer_name: "Maria Garcia"
+  customer_email: "maria@example.com"
+  order_items: "2x Premium Widget, 1x Deluxe Gadget"
+  order_total: "1250"
+  customer_message: "Please deliver before Friday, this is urgent"
+
+steps:
+  - name: "Log order received"
+    type: log
+    message: "Processing order $order_id for customer $customer_name"
+  
+  - name: "Extract urgency level"
+    type: ai_task
+    task: "sentiment_analysis"
+    input: "$customer_message"
+    output: urgency_level
+  
+  - name: "Validate order items"
+    type: ai_task
+    task: "extract_requirements"
+    input: "$order_items"
+    output: validated_items
+  
+  - name: "Check customer tier"
+    type: api_call
+    url: "https://api.crm.example.com/customers/tier"
+    method: "GET"
+    output: customer_tier
+  
+  - name: "Calculate shipping priority"
+    type: ai_task
+    task: "lead_scoring"
+    input: "$customer_message"
+    output: shipping_priority
+  
+  - name: "Route to fulfillment"
+    type: condition
+    condition: "True"
+    then:
+      - name: "Assign to express team"
+        type: log
+        message: "Assigning order $order_id to express fulfillment team"
+      
+      - name: "Create shipment"
+        type: api_call
+        url: "https://api.shipping.example.com/shipments"
+        method: "POST"
+        output: shipment_result
+      
+      - name: "Generate tracking email"
+        type: ai_task
+        task: "generate_email"
+        input: "$customer_name"
+        output: tracking_email
+  
+  - name: "Update order status"
+    type: api_call
+    url: "https://api.orders.example.com/status"
+    method: "PUT"
+    output: status_update
+  
+  - name: "Log completion"
+    type: log
+    message: "Order $order_id processed successfully with priority shipping"
