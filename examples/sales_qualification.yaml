@@ -1,0 +1,47 @@
+name: "Sales Lead Qualification Workflow"
+description: "Qualify and route sales leads using AI"
+
+inputs:
+  lead_name: "John Doe"
+  lead_email: "john@example.com"
+  lead_message: "I'm interested in your enterprise plan for 100 users"
+  lead_company: "TechCorp Inc"
+
+steps:
+  - name: "Log new lead"
+    type: log
+    message: "New lead received from $lead_company"
+  
+  - name: "Extract key information"
+    type: ai_task
+    task: "extract_requirements"
+    input: "$lead_message"
+    output: requirements
+  
+  - name: "Score lead quality"
+    type: ai_task
+    task: "lead_scoring"
+    input: "$lead_message"
+    output: lead_score
+  
+  - name: "Determine company size"
+    type: ai_task
+    task: "estimate_company_size"
+    input: "$lead_message"
+    output: company_size
+  
+  - name: "Route to sales team"
+    type: api_call
+    url: "https://api.sales.example.com/leads/assign"
+    method: "POST"
+    output: assignment_result
+  
+  - name: "Generate personalized email"
+    type: ai_task
+    task: "generate_email"
+    input: "$lead_name"
+    output: welcome_email
+  
+  - name: "Log completion"
+    type: log
+    message: "Lead qualified and routed successfully"

@@ -1,0 +1,49 @@
+name: "Customer Support AI Workflow"
+description: "Automatically process customer inquiries using AI"
+
+inputs:
+  customer_message: "I need help with my order #12345"
+  customer_id: "CUST-001"
+
+steps:
+  - name: "Log incoming request"
+    type: log
+    message: "Processing request from customer $customer_id"
+  
+  - name: "Analyze customer sentiment"
+    type: ai_task
+    task: "sentiment_analysis"
+    input: "$customer_message"
+    output: sentiment_result
+  
+  - name: "Extract order information"
+    type: ai_task
+    task: "extract_order_number"
+    input: "$customer_message"
+    output: order_number
+  
+  - name: "Check sentiment level"
+    type: condition
+    condition: "True"  # Simplified condition
+    then:
+      - name: "Generate AI response"
+        type: ai_task
+        task: "generate_support_response"
+        input: "$customer_message"
+        output: ai_response
+      
+      - name: "Log response"
+        type: log
+        message: "AI generated response for order $order_number"
+  
+  - name: "Call CRM API"
+    type: api_call
+    url: "https://api.crm.example.com/tickets"
+    method: "POST"
+    output: ticket_result
+  
+  - name: "Transform response"
+    type: data_transform
+    operation: "uppercase"
+    input: "$ai_response"
+    output: final_response

@@ -1,0 +1,40 @@
+name: "Content Moderation Workflow"
+description: "Moderate user-generated content using AI"
+
+inputs:
+  content_id: "POST-123"
+  content_text: "This is a sample user post about our product"
+  user_id: "USER-456"
+
+steps:
+  - name: "Start moderation"
+    type: log
+    message: "Moderating content $content_id from user $user_id"
+  
+  - name: "Check for inappropriate content"
+    type: ai_task
+    task: "content_safety_check"
+    input: "$content_text"
+    output: safety_result
+  
+  - name: "Analyze sentiment"
+    type: ai_task
+    task: "sentiment_analysis"
+    input: "$content_text"
+    output: sentiment
+  
+  - name: "Categorize content"
+    type: ai_task
+    task: "content_categorization"
+    input: "$content_text"
+    output: category
+  
+  - name: "Update content status"
+    type: api_call
+    url: "https://api.content.example.com/status"
+    method: "PUT"
+    output: status_update
+  
+  - name: "Log moderation result"
+    type: log
+    message: "Content moderation completed for $content_id"
