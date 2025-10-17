@@ -1,0 +1,56 @@
+name: "My Custom Workflow"
+description: "Describe what your workflow does here"
+
+# Define input variables that your workflow will use
+inputs:
+  variable1: "value1"
+  variable2: "value2"
+
+# Define the steps that make up your workflow
+steps:
+  # Step 1: Log a message
+  - name: "Start workflow"
+    type: log
+    message: "Starting workflow with $variable1"
+  
+  # Step 2: Use AI to process data
+  - name: "Process with AI"
+    type: ai_task
+    task: "sentiment_analysis"  # Change this to your AI task
+    input: "$variable1"
+    output: ai_result
+  
+  # Step 3: Transform data
+  - name: "Transform data"
+    type: data_transform
+    operation: "uppercase"  # Options: uppercase, lowercase, count
+    input: "$ai_result"
+    output: transformed_data
+  
+  # Step 4: Make an API call
+  - name: "Call external API"
+    type: api_call
+    url: "https://api.example.com/endpoint"
+    method: "POST"  # Options: GET, POST, PUT, DELETE
+    output: api_response
+  
+  # Step 5: Conditional logic
+  - name: "Check condition"
+    type: condition
+    condition: "True"  # Replace with your condition
+    then:
+      - name: "Action if true"
+        type: log
+        message: "Condition was true"
+    else:
+      - name: "Action if false"
+        type: log
+        message: "Condition was false"
+  
+  # Step 6: Final log
+  - name: "Complete workflow"
+    type: log
+    message: "Workflow completed successfully"
+
+# To run this workflow:
+# python workflow_engine.py your_workflow.yaml
